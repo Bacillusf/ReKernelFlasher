@@ -254,4 +254,7 @@
     <string name="progress_percent">%1$d%%</string>
     <string name="progress_bytes">%1$s / %2$s</string>
     <string name="back_to_backup_settings">返回備份設定</string>
+    <string name="about">關於</string>
+    <string name="settings_about_subtitle">應用程式資訊與開發者</string>
+    <string name="about_developers">開發者</string>
 </resources>

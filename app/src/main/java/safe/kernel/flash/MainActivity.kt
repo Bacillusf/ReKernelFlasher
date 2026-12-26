@@ -117,6 +117,7 @@ import safe.kernel.flash.ui.screens.main.FlashHomeContent
 import safe.kernel.flash.ui.screens.main.MainContent
 import safe.kernel.flash.ui.screens.main.MainViewModel
 import safe.kernel.flash.ui.screens.main.SettingsContent
+import safe.kernel.flash.ui.screens.main.AboutContent
 import safe.kernel.flash.ui.screens.main.AutoBackupSettingsContent
 import safe.kernel.flash.ui.screens.main.LanguageSettingsContent
 import safe.kernel.flash.ui.screens.main.LogSettingsContent
@@ -1036,6 +1037,11 @@ class MainActivity : ComponentActivity() {
                         composable("settings/advanced") {
                             RefreshableScreen(mainViewModel, navController) {
                                 AdvancedSettingsContent(mainViewModel, navController)
+                            }
+                        }
+                        composable("settings/about") {
+                            RefreshableScreen(mainViewModel, navController) {
+                                AboutContent(navController)
                             }
                         }
                         composable("toolbox") {

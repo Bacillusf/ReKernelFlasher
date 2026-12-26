@@ -254,4 +254,7 @@
     <string name="progress_percent">%1$d%%</string>
     <string name="progress_bytes">%1$s / %2$s</string>
     <string name="back_to_backup_settings">Back to backup settings</string>
+    <string name="about">About</string>
+    <string name="settings_about_subtitle">App info and developers</string>
+    <string name="about_developers">Developers</string>
 </resources>

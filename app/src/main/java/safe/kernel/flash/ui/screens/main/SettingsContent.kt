@@ -18,6 +18,7 @@ import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -250,6 +251,16 @@ fun ColumnScope.SettingsContent(
                 content = MaterialTheme.colorScheme.onTertiaryContainer
             ),
             onClick = { navController.navigate("toolbox") }
+        )
+        ListItem(
+            title = stringResource(R.string.about),
+            subtitle = stringResource(R.string.settings_about_subtitle),
+            leadingIcon = Icons.Filled.Info,
+            leadingColors = ListItemIconColors(
+                container = MaterialTheme.colorScheme.primaryContainer,
+                content = MaterialTheme.colorScheme.onPrimaryContainer
+            ),
+            onClick = { navController.navigate("settings/about") }
         )
     }
 
