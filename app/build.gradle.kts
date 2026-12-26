@@ -19,8 +19,8 @@ android {
         applicationId = "safe.kernel.flash"
         minSdk = 29
         targetSdk = 36
-        versionCode = 20920
-        versionName = "2.92"
+        versionCode = 20930
+        versionName = "2.93"
 
         javaCompileOptions {
             annotationProcessorOptions {
