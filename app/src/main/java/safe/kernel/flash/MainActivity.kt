@@ -269,13 +269,19 @@ class MainActivity : ComponentActivity() {
 
     private fun copyAsset(filename: String): File {
         val dest = File(filesDir, filename)
-        if (dest.exists() && dest.length() > 0L) return dest
+        // 用版本号盖章：应用升级后重新释放 assets（例如 payload-dumper-go 升级到 2.1.0）
+        val stamp = File(filesDir, "$filename.version")
+        val version = BuildConfig.VERSION_NAME
+        if (dest.exists() && dest.length() > 0L &&
+            stamp.exists() && runCatching { stamp.readText() }.getOrNull() == version
+        ) return dest
         assets.open(filename).use { inputStream ->
             dest.outputStream().use { outputStream ->
                 inputStream.copyTo(outputStream)
             }
         }
         dest.setExecutable(true, false)
+        runCatching { stamp.writeText(version) }
         return dest
     }
 

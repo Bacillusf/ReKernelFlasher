@@ -108,9 +108,10 @@
 
 #### 5.1 解包（Payload-Dumper）
 
-用于从 OTA 的 `payload.bin` 中提取 `.img` 分区文件。
+用于从 OTA 的 `payload.bin` 或整包 `OTA.zip` 中提取 `.img` 分区文件。
 
-- **解包**：点击后选择 `payload.bin` 文件，应用会使用内置的 `payload-dumper-go` 工具将其中的 `.img` 分区文件提取出来。
+- **解包**：点击后选择 `payload.bin` 或 `.zip` 文件，应用会使用内置的 `payload-dumper-go` 工具解析分区列表；勾选分区后点击「解包」，页面显示当前分区进度（%）与总进度（已完成/总数），每个分区完成后在日志区输出 `<分区名> extarct ...OK`，失败时输出 `Extarct Failed:` 并打印错误日志。
+- **保存日志 / 打开目录**：可将日志保存到 `/sdcard/Downloads/rkf-log/<月>/<日>-extarct.log`；完成后可点击「打开目录」定位到解包输出目录，或点击「返回」回到主界面。
 - **解包记录**：查看已解包的 `.img` 文件（默认目录 `/sdcard/ReKernelFlasher/img/`），长按记录可使用系统文件管理器打开对应文件。
 
 <a href="./pictures/11.png"><img src="./pictures/11.png" alt="图十一 · 解包" width="300"></a>
@@ -203,4 +204,3 @@
 - 繁體中文（香港）
 - 繁體中文（台灣）
 - English
-

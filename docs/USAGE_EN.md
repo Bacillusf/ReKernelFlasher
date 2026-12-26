@@ -108,9 +108,10 @@ Go to the "Settings" page and tap "Toolbox" to enter it. It contains the followi
 
 #### 5.1 Unpack (Payload-Dumper)
 
-Used to extract `.img` partition files from an OTA `payload.bin`.
+Used to extract `.img` partition files from an OTA `payload.bin` or a full `OTA.zip`.
 
-- **Unpack**: Tap it, then select a `payload.bin` file. The app uses the built-in `payload-dumper-go` tool to extract the `.img` partition files.
+- **Unpack**: Tap it, then select a `payload.bin` or `.zip` file. The app uses the built-in `payload-dumper-go` tool to list partitions. Select partitions and tap "Unpack": the page shows the current partition progress (%) and overall progress (completed/total), logs `<partition> extarct ...OK` when each partition finishes, and logs `Extarct Failed:` with the error output on failure.
+- **Save log / Open directory**: Save the log to `/sdcard/Downloads/rkf-log/<MM>/<DD>-extarct.log`. After completion, tap "Open directory" to jump to the output folder in the system file manager, or "Back" to return to the main screen.
 - **Unpack records**: View the extracted `.img` files (default directory `/sdcard/ReKernelFlasher/img/`). Long-press a record to open it with the system file manager.
 
 <a href="./pictures/11.png"><img src="./pictures/11.png" alt="Figure 11 · Unpack" width="300"></a>

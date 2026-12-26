@@ -337,7 +337,7 @@ fun ColumnScope.UnpackHubContent(
 
         ListItem(
             title = "解包",
-            subtitle = "选择 payload.bin 并提取 img 分区文件",
+            subtitle = "选择 payload.bin / OTA .zip 并提取 img 分区文件",
             leadingIcon = Icons.Filled.FolderOpen,
             leadingColors = ListItemIconColors(
                 container = MaterialTheme.colorScheme.primaryContainer,
@@ -359,11 +359,10 @@ fun ColumnScope.UnpackHubContent(
     }
 
     result.value?.let { uri ->
-        val fileName = uri.lastPathSegment ?: ""
-        if (fileName.endsWith(".bin", ignoreCase = true)) {
+        if (isSupportedPayloadFile(context, uri)) {
             navController.navigate("toolbox/payload?uri=${Uri.encode(uri.toString())}")
         } else {
-            Toast.makeText(context, "请选择 .bin 文件", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "请选择 .bin 或 .zip 文件", Toast.LENGTH_SHORT).show()
         }
         result.value = null
     }
