@@ -5,7 +5,6 @@
 - 百宝箱「解包」支持 OTA `.zip` 与 `payload.bin`；内置 `payload-dumper-go` 升级到 v2.1.0（zip 直读、增量 OTA、dm-verity/FEC 重建）。
 - 解包页新增双进度条（当前分区 % / 总进度 已完成/总数），每个分区完成后日志输出 `<分区> extarct ...OK`，失败输出 `Extarct Failed:` 并打印错误详情。
 - 解包完成/失败有提示；支持保存日志到 `/sdcard/Downloads/rkf-log/<MM>/<DD>-extarct.log`、完成后「打开目录」与「返回」。
-- 设置新增「关于」页：应用图标 + 版本号（点击图标打开项目主页），开发者列表 Bacillusf、LQY-YUZE（头像为静态资源，点击打开 GitHub 主页）。
 - 新增 `.github/workflows/build-debug.yml`：push 到 main 自动编译 debug 预览包，产物 `RKF-PREVIEW-MM-DD.apk`。
 - 翻译：新增 3 个字符串键，10 个语言包统一到 257 个键。
 
@@ -71,4 +70,3 @@
 - 清理旧向导和不再调用的启动代码，避免冗余源码和缓存占用。
 
 详见：docs/releases/v2.7.md
-
